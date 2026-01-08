@@ -21,7 +21,7 @@ It uses pandas for data processing and provides summaries such as total sales pe
    - ` precio ` (price with possible spaces, $ signs, commas, or dots)
 2. Install the required Python package:
     ```
-    pip install pandas
+    pip install -r requirements.txt
     ```
 3. Run the analysis script:
     ```
