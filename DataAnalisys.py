@@ -1,9 +1,10 @@
 #cargar los datos del CSV
 import pandas as pd
+import matplotlib.pyplot as plt
 
 # El parámetro sep indica el carácter usado como separador de columnas en el archivo CSV.
 # En este caso, ";" significa que las columnas están separadas por punto y coma.
-df = pd.read_csv('Sales.csv', sep=';')
+df = pd.read_csv('Sales.csv', sep=',')
 #####################################################################
 # Parseado
 # Limpiar los valores de la columna ' precio ' (quitar espacios, '$', convertir comas en puntos y a float)
@@ -21,7 +22,7 @@ df[' precio '] = (
 )
 
 # Convertir la columna 'fecha' a datetime
-df['fecha'] = pd.to_datetime(df['fecha'], dayfirst=True)
+df['fecha'] = pd.to_datetime(df['fecha'])
 #####################################################################
 # 1. Calcular las ventas totales por mes
 # Crear columna 'mes' (año y mes) para agrupar de forma única cada mes
@@ -38,9 +39,6 @@ print(ventas_mensuales)
 # 2. Determinar producto más vendido y con mayor ingresos
 # Producto más vendido (por cantidad de unidades)
 ventas_por_producto = df.groupby('producto')['cantidad'].sum()
-
-# idxmax() devuelve la etiqueta del índice correspondiente al valor máximo 
-# (en este caso, el producto con más unidades vendidas)
 producto_mas_vendido = ventas_por_producto.idxmax()
 unidades_vendidas = ventas_por_producto.max()
 print(f"Producto más vendido: {producto_mas_vendido} ({unidades_vendidas} unidades)")
@@ -52,7 +50,6 @@ mayor_ingreso = ingresos_por_producto.max()
 print(f"Producto con mayor ingresos: {producto_mayor_ingreso} (${mayor_ingreso:.2f})")
 #####################################################################
 # 4. Graficar ventas por mes
-import matplotlib.pyplot as plt
 
 # Graficar ventas mensuales
 plt.figure(figsize=(10, 6))
@@ -65,8 +62,7 @@ plt.tight_layout()
 plt.savefig("ventas_por_mes.png")
 plt.show()
 #####################################################################
-# 5. Graficar top 5 productos por ingresos
-# Obtener los 5 productos con mayores ingresos
+# 5. Obtener los 5 productos con mayores ingresos
 
 # top5 = ingresos_por_producto.nlargest(5, 'ingreso')
 top5_productos_ingresos = ingresos_por_producto.sort_values(ascending=False).head(5)
@@ -169,13 +165,4 @@ html_completo = html_informe % (
 with open("informe_ventas.html", "w", encoding="utf-8") as html_file:
     html_file.write(html_completo)
 
-################################################################
- # Usar Jupyter Notebook para combinar código, texto y gráficos 
- # en un solo documento. 
- # Cursor es útil allí también, ya que en VS Code (o en JupyterLab) 
- # puede guiarte en Markdown y código.
-
-#Otra extensión: si tuvieras datos diarios más largos, 
-# podrías hacer pronósticos (forecast) con modelos sencillos (media móvil). 
-# Nuevamente, la IA puede introducirte a esos conceptos si se los consultas.
 
