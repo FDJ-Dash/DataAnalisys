@@ -1,9 +1,10 @@
 #cargar los datos del CSV
 import pandas as pd
+import matplotlib.pyplot as plt
 
 # El parámetro sep indica el carácter usado como separador de columnas en el archivo CSV.
 # En este caso, ";" significa que las columnas están separadas por punto y coma.
-df = pd.read_csv('Sales.csv', sep=';')
+df = pd.read_csv('Sales.csv', sep=',')
 #####################################################################
 # Parseado
 # Limpiar los valores de la columna ' precio ' (quitar espacios, '$', convertir comas en puntos y a float)
@@ -21,7 +22,7 @@ df[' precio '] = (
 )
 
 # Convertir la columna 'fecha' a datetime
-df['fecha'] = pd.to_datetime(df['fecha'], dayfirst=True)
+df['fecha'] = pd.to_datetime(df['fecha'])
 #####################################################################
 # 1. Calcular las ventas totales por mes
 # Crear columna 'mes' (año y mes) para agrupar de forma única cada mes
@@ -52,7 +53,6 @@ mayor_ingreso = ingresos_por_producto.max()
 print(f"Producto con mayor ingresos: {producto_mayor_ingreso} (${mayor_ingreso:.2f})")
 #####################################################################
 # 4. Graficar ventas por mes
-import matplotlib.pyplot as plt
 
 # Graficar ventas mensuales
 plt.figure(figsize=(10, 6))
